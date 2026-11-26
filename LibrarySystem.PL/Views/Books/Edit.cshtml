@@ -1,0 +1,25 @@
+@model BookViewModel
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<h1>Edit @Model.Title</h1>
+
+@if (Model.CoverImageName is not null)
+{
+    <img src="~/Files/Images/@Model.CoverImageName" class="rounded mb-3" style="max-height:160px" alt="@Model.Title" />
+    <p class="text-muted">Choose a new image only if you want to change it.</p>
+}
+
+<form method="post" asp-action="Edit" enctype="multipart/form-data">
+    <partial name="PartialViews/CreateEditPartial" />
+
+    <div class="mt-3">
+        <button class="btn btn-success" type="submit">Save</button>
+        <a class="btn btn-danger" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
